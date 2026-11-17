@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookshelf</title>
+  <meta name="description" content="Books I have read, with ratings and short thoughts.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Reading log</p>
+      <h1>Books I've <em>read</em>.</h1>
+      <dl id="stats" class="stats" hidden>
+        <div><dt>Books</dt><dd id="s-count"></dd></div>
+        <div><dt>Avg rating</dt><dd id="s-avg"></dd></div>
+        <div><dt>Five stars</dt><dd id="s-five"></dd></div>
+      </dl>
+    </header>
+
+    <div class="bar" id="bar" role="search" hidden>
+      <div class="bar-row">
+        <label class="search">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search title, author or thoughts" autocomplete="off" aria-label="Search books">
+        </label>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="shelf" aria-pressed="true">Shelf</button>
+          <button type="button" data-view="list" aria-pressed="false">List</button>
+        </div>
+      </div>
+      <div class="bar-row filters">
+        <select id="f-year" aria-label="Filter by year"><option value="">All years</option></select>
+        <select id="f-rating" aria-label="Filter by rating">
+          <option value="0">Any rating</option>
+          <option value="5">5 stars</option>
+          <option value="4.5">4.5 and up</option>
+          <option value="4">4 and up</option>
+          <option value="3">3 and up</option>
+        </select>
+        <select id="f-sort" aria-label="Sort" hidden>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="rating">Highest rated</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <button type="button" id="clear" class="clear" hidden>Clear</button>
+        <span id="result" class="result" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="shelf"></div>
+    <p id="msg" class="msg" hidden></p>
+
+    <footer class="foot">
+      <span>Every book here lives in a spreadsheet.</span>
+      <a href="https://docs.google.com/spreadsheets/d/1HR5AaGP_OUbukjdr03ClVkCDS9e0rWC_HNU5uj964R0/edit" target="_blank" rel="noopener noreferrer">View the Google Sheet &rarr;</a>
+    </footer>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="d-title">
+    <button class="close" id="d-close" aria-label="Close">&times;</button>
+    <div class="d-cover" id="d-cover"></div>
+    <div class="d-body">
+      <p class="d-when" id="d-when"></p>
+      <h2 id="d-title"></h2>
+      <p class="d-author" id="d-author"></p>
+      <p class="d-stars" id="d-stars"></p>
+      <p class="d-thoughts" id="d-thoughts"></p>
+      <div class="video" id="d-video" hidden></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
