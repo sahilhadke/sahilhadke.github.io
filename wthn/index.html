@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WTHN Pitch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: a deadpan product keynote that is quietly horrifying
+   IDEA a launch-event microsite you click through on stage, scene by scene
+   PICTURE a glowing capsule, a swarm of 4M Residents, live app controls
+   COLOUR clinical white, night black, one bioluminescent teal
+   TYPE Inter Tight hairline display + Inter text
+   LAYOUT full-screen scenes, arrow keys advance; phones stack to one column */
+:root{color-scheme:light;--bg:#fbfbf9;--alt:#f1f1ee;--ink:#121417;--soft:#5b6168;--line:#e3e4e0;--teal:#5ce1e6;--tink:#0a7378;--night:#0a0c0f;--nink:#eef0ee;--nsoft:#a3acb1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.scene{min-height:100svh;scroll-snap-align:start;display:grid;align-items:center;padding:clamp(64px,7vw,110px) max(6vw,20px);position:relative;overflow:hidden}
+.alt{background:var(--alt)}
+.night{background:var(--night);color:var(--nink)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,88px);align-items:center}
+h1,h2{font-family:'Inter Tight',Inter,Arial,sans-serif;font-weight:300;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(96px,13vw,210px);font-weight:200;letter-spacing:-.06em;line-height:.9}
+h2{font-size:clamp(44px,6.2vw,100px)}
+.lead{font-size:clamp(20px,2.1vw,30px);font-weight:300;line-height:1.3;color:var(--soft);margin:28px 0 0;max-width:24ch}
+.night .lead{color:var(--nsoft)}
+.small{font-size:15px;color:var(--soft);margin:0}
+.night .small{color:var(--nsoft)}
+.js .scene [data-a]{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .scene.in [data-a]{opacity:1;transform:none}
+
+/* hero capsule */
+.capsule{width:min(560px,78vw);aspect-ratio:5/2;border-radius:999px;position:relative;overflow:hidden;transform:rotate(-18deg);background:linear-gradient(180deg,#fff,#eeeeea);box-shadow:0 50px 120px rgba(92,225,230,.45),0 14px 34px rgba(18,20,23,.12),inset 0 -10px 24px rgba(18,20,23,.06)}
+.capsule .glass{position:absolute;inset:0 0 0 50%;background:linear-gradient(180deg,rgba(214,250,251,.95),rgba(120,226,231,.9));box-shadow:inset 12px 0 20px rgba(255,255,255,.6)}
+.capsule canvas{position:absolute;inset:0 0 0 50%;width:50%;height:100%}
+.capsule::after{content:"";position:absolute;left:8%;right:8%;top:12%;height:18%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.capbox{display:flex;justify-content:center;align-items:center;min-height:360px}
+
+/* status page */
+.status{background:#fff;border:1px solid var(--line);border-radius:28px;padding:10px 28px;box-shadow:0 30px 70px rgba(18,20,23,.06)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #eeefeb}
+.srow:last-child{border-bottom:0}
+.srow b{font-weight:500}
+.st{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:15px;white-space:nowrap}
+.st i{width:10px;height:10px;border-radius:50%;background:#e0a33b;display:block}
+.st i.r{background:#d9534f}
+
+/* alternatives */
+.alts{margin-top:56px;border-top:1px solid var(--line)}
+.arow{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(26px,3.4vw,48px);font-weight:300;letter-spacing:-.02em}
+.arow span:last-child{color:var(--soft)}
+.arow.win{border-bottom:0}
+.arow.win span{color:var(--tink);font-weight:500}
+
+/* swarm */
+.swarm{position:absolute;inset:0;width:100%;height:100%}
+.count{font-family:'Inter Tight',Inter,sans-serif;font-weight:200;font-size:clamp(64px,10vw,160px);letter-spacing:-.05em;line-height:1;color:var(--teal);margin-top:20px;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(92,225,230,.45)}
+.capwrap{align-self:end}
+
+/* live phone */
+.phone{width:min(380px,100%);margin:0 auto;border-radius:60px;background:#1b1e22;padding:12px;box-shadow:0 40px 90px rgba(18,20,23,.2)}
+.scr{border-radius:49px;background:var(--bg);padding:18px 24px 26px;position:relative}
+.isl{width:110px;height:32px;border-radius:16px;background:#0d0f11;margin:0 auto 6px}
+.sbar{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin:-34px 8px 22px}
+.hello{font-family:'Inter Tight',Inter,sans-serif;font-size:27px;font-weight:300;letter-spacing:-.02em;margin:0 0 14px}
+.ring{width:128px;height:128px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:radial-gradient(circle,var(--bg) 54px,var(--teal) 55px 64px);box-shadow:0 0 40px rgba(92,225,230,.5)}
+.ring p{margin:0;text-align:center;font-size:12px;color:var(--soft);line-height:1.2}
+.ring b{display:block;font-family:'Inter Tight',Inter,sans-serif;font-size:24px;font-weight:300;color:var(--ink)}
+.ctl{background:#fff;border:1px solid #e7e8e4;border-radius:22px;padding:6px 16px}
+.sl{padding:11px 0;border-bottom:1px solid #efefec}
+.sl:last-child{border-bottom:0}
+.sl div{display:flex;justify-content:space-between;font-size:14px}
+.sl div span{color:var(--soft);font-size:13px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:2px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal) var(--p,50%),#e6e7e3 var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal) var(--p,50%),#e6e7e3 var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:2px solid var(--tink);outline-offset:4px;border-radius:8px}
+input[type=range]:disabled{cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:500 13px Inter,sans-serif;padding:9px 14px;border-radius:18px;border:1px solid #e2e3df;background:#fff;color:var(--ink);cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--tink);outline-offset:2px}
+
+/* agents */
+.chat{margin-top:44px;display:flex;flex-direction:column;gap:12px;max-width:520px}
+.bub{padding:16px 20px;border-radius:22px;font-size:18px;line-height:1.4;min-height:58px}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.bub.it{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub.it b{color:var(--tink);font-weight:600}
+.graph{position:relative;aspect-ratio:1;width:min(520px,100%);margin:0 auto}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.graph line{stroke:var(--teal);stroke-width:2;stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.node{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;white-space:nowrap;box-shadow:0 10px 24px rgba(18,20,23,.06)}
+.node.core{background:var(--ink);color:#fff;border-color:var(--ink);padding:16px 22px;font-size:15px;box-shadow:0 0 0 10px rgba(92,225,230,.25),0 0 50px rgba(92,225,230,.5)}
+
+/* family */
+.guest{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px 28px;max-width:540px}
+.guest .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.guest .ends b{color:var(--ink);font-weight:600}
+.says{margin-top:18px;font-size:clamp(20px,2vw,26px);font-family:'Inter Tight',Inter,sans-serif;font-weight:300;letter-spacing:-.01em;min-height:2.6em}
+.shot{width:min(420px,100%);margin:0 auto}
+
+/* enterprise */
+.room{margin-top:80px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2vw,36px)}
+.person{display:flex;flex-direction:column;align-items:center;position:relative}
+.person .h{width:clamp(40px,6vw,88px);aspect-ratio:1;border-radius:50%;background:#dfe2df;animation:nod 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.person .b{width:clamp(64px,10vw,150px);aspect-ratio:2/1;border-radius:999px 999px 14px 14px;background:#e9ebe8;margin-top:6px}
+.person .q{position:absolute;top:-40px;font-size:13px;font-weight:600;background:var(--ink);color:#fff;padding:5px 10px;border-radius:12px;white-space:nowrap;opacity:0;animation:gp 7.2s ease-in-out infinite}
+@keyframes nod{0%,40%,100%{transform:none}15%{transform:translateY(5px) rotate(6deg)}30%{transform:translateY(5px) rotate(6deg)}}
+@keyframes gp{0%,55%,85%,100%{opacity:0}62%,80%{opacity:1}}
+.feats{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.feat{border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:17px;background:#fff}
+.feat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* pricing */
+.tiers{margin-top:44px;border-top:1px solid var(--line)}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tier b{font-weight:600}
+.tier .p{font-family:'Inter Tight',Inter,sans-serif;font-size:26px;font-weight:300;white-space:nowrap;text-align:right}
+.tier .c{color:var(--soft);font-size:15px}
+
+/* traction */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:64px}
+.num{border-top:2px solid var(--ink);padding-top:28px}
+.num b{display:block;font-family:'Inter Tight',Inter,sans-serif;font-weight:200;font-size:clamp(72px,12vw,190px);letter-spacing:-.05em;line-height:1}
+.num span{display:block;margin-top:14px;font-size:clamp(17px,1.6vw,22px);font-weight:500}
+
+/* ask */
+.ask{text-align:center}
+.ask h1{color:var(--teal);text-shadow:0 0 80px rgba(92,225,230,.5)}
+.ask .lead{margin:28px auto 0;max-width:none}
+
+/* reveal */
+.pair{display:flex;justify-content:center;gap:clamp(12px,2vw,28px);position:relative}
+.pair img{width:min(380px,48%)}
+.lockp{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .lockp{opacity:0;transform:translateY(60px) scale(.96)}
+.js .stepped .lockp{opacity:1;transform:none}
+.stepped .prof{animation:buzz .45s ease 2}
+@keyframes buzz{20%,60%{transform:translateX(-6px) rotate(-1deg)}40%,80%{transform:translateX(6px) rotate(1deg)}}
+
+/* close */
+.fine{font-size:14px;color:var(--soft);margin:56px 0 0}
+.wide{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+
+/* chrome */
+.dots{position:fixed;right:max(18px,1.6vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:20}
+.dots button{width:22px;height:22px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(120,128,134,.45);transition:transform .2s,background .2s}
+.dots button[aria-current=true]::before{background:var(--teal);transform:scale(1.5);box-shadow:0 0 10px var(--teal)}
+.bar{position:fixed;left:max(18px,1.6vw);bottom:18px;display:flex;gap:8px;z-index:20}
+.bar button{font:500 13px Inter,sans-serif;border-radius:999px;border:1px solid rgba(120,128,134,.35);background:rgba(251,251,249,.8);backdrop-filter:blur(8px);padding:10px 16px;min-height:40px;cursor:pointer;color:var(--ink)}
+.bar button:focus-visible,.dots button:focus-visible{outline:2px solid var(--tink);outline-offset:2px}
+.notes{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(860px,calc(100% - 32px));max-height:42vh;overflow:auto;background:rgba(14,16,19,.94);color:#e9ecea;border-radius:22px;padding:22px 26px;font-size:17px;line-height:1.55;z-index:30;display:none;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.notes.open{display:block}
+.notes p{margin:0}
+.notes small{display:block;color:#8f999e;margin-bottom:8px;font-size:13px}
+
+@media(max-width:820px){
+.split,.hero{grid-template-columns:minmax(0,1fr)}
+.capbox{min-height:260px;order:-1}
+.room{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:60px}
+.dots{display:none}
+.capwrap{align-self:end;padding-top:46vh}
+}
+@media(max-width:600px){
+html{scroll-snap-type:none}
+.nums{grid-template-columns:minmax(0,1fr)}
+.bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .scene [data-a]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<section class="scene" id="hero" data-label="WTHN">
+<div class="wrap hero">
+<div>
+<h1 data-a>WTHN</h1>
+<p class="lead" data-a style="--d:.15s">Everything you need is within.</p>
+<p class="small" data-a style="--d:.3s;margin-top:44px">Sahil · Founder &amp; Chief Calm Officer</p>
+</div>
+<div class="capbox"><div class="float"><div class="capsule"><div class="glass"></div><canvas id="capc"></canvas></div></div></div>
+</div>
+</section>
+
+<section class="scene alt" id="problem" data-label="The problem">
+<div class="wrap split">
+<h2 data-a>The human body is legacy infrastructure.</h2>
+<div class="status" data-a style="--d:.2s" aria-label="Human body system status">
+<div class="srow"><b>Uptime</b><span class="st"><i></i>Degraded</span></div>
+<div class="srow"><b>Documentation</b><span class="st"><i class="r"></i>Not found</span></div>
+<div class="srow"><b>Last patch</b><span class="st"><i class="r"></i>200,000 years ago</span></div>
+<div class="srow"><b>Sleep scheduler</b><span class="st"><i></i>Unreliable</span></div>
+<div class="srow"><b>Children API</b><span class="st"><i class="r"></i>Not available</span></div>
+</div>
+</div>
+</section>
+
+<section class="scene" id="alternatives" data-label="Alternatives">
+<div class="wrap">
+<h2 data-a>Every alternative requires effort.</h2>
+<div class="alts">
+<div class="arow" data-a style="--d:.1s"><span>Therapy</span><span>Effort</span></div>
+<div class="arow" data-a style="--d:.2s"><span>Vegetables</span><span>Effort</span></div>
+<div class="arow" data-a style="--d:.3s"><span>Sleep</span><span>Effort</span></div>
+<div class="arow" data-a style="--d:.4s"><span>Parenting</span><span>Effort</span></div>
+<div class="arow win" data-a style="--d:.7s"><span>WTHN</span><span>A subscription</span></div>
+</div>
+</div>
+</section>
+
+<section class="scene night" id="capsule" data-label="The capsule">
+<canvas class="swarm" id="swarm" aria-hidden="true"></canvas>
+<div class="wrap capwrap">
+<h2 data-a>One capsule.</h2>
+<div class="count" id="count" data-a style="--d:.2s">4,000,000</div>
+<p class="lead" data-a style="--d:.4s">Residents. You’re never alone again.</p>
+</div>
+</section>
+
+<section class="scene" id="app" data-label="WTHN Home">
+<div class="wrap split">
+<div>
+<h2 data-a>Your body, now with settings.</h2>
+<p class="lead" data-a style="--d:.15s">Drag a slider. Residents handle the rest.</p>
+</div>
+<div class="phone" data-a style="--d:.2s">
+<div class="scr">
+<div class="isl"></div>
+<div class="sbar"><span>9:41</span><span>5G</span></div>
+<p class="hello">Good morning, Sahil.</p>
+<div class="ring"><p><b>4.0M</b>Residents active</p></div>
+<div class="ctl">
+<div class="sl"><div><label for="s-sleep">Sleep</label><span id="v-sleep"></span></div><input type="range" id="s-sleep" min="0" max="100" value="85"></div>
+<div class="sl"><div><label for="s-gut">Gut Sync</label><span id="v-gut"></span></div><input type="range" id="s-gut" min="0" max="100" value="60"></div>
+<div class="sl"><div><label for="s-energy">Energy</label><span id="v-energy"></span></div><input type="range" id="s-energy" min="0" max="100" value="70"></div>
+<div class="sl"><div><label for="s-mood">Mood</label><span>Content · locked by admin</span></div><input type="range" id="s-mood" min="0" max="100" value="100" disabled></div>
+</div>
+<div class="chips" id="chips">
+<button class="chip" aria-pressed="true">Meeting Mode</button><button class="chip" aria-pressed="false">Gym Mode</button><button class="chip" aria-pressed="false">Sunday Scaries Removal</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scene alt" id="agentic" data-label="Agentic">
+<div class="wrap split">
+<div>
+<h2 data-a>Residents are agentic.</h2>
+<div class="chat" data-a style="--d:.15s">
+<div class="bub me" id="ask-b">Hey WTHN, make me not hate this sprint.</div>
+<div class="bub it" id="ans-b"><b>Done.</b> 5 agents deployed. Sprint enjoyment: 100%.</div>
+</div>
+</div>
+<div class="graph" data-a style="--d:.25s" id="graph" aria-label="Diagram: an orchestrator in the liver directs agents in the brain, heart, gut, adrenals and mood"></div>
+</div>
+</section>
+
+<section class="scene" id="family" data-label="WTHN Family">
+<div class="wrap split">
+<div>
+<h2 data-a>WTHN Family</h2>
+<div class="guest" data-a style="--d:.15s">
+<label for="s-guest" class="small">Guest Mode · Grandma is visiting</label>
+<input type="range" id="s-guest" min="0" max="4" step="1" value="0">
+<div class="ends"><span>Five-year-old</span><b>Diplomat</b></div>
+<p class="says" id="says" aria-live="polite"></p>
+</div>
+</div>
+<img class="shot" data-a style="--d:.25s" src="img/wthn-family.png" alt="Parental Controls screen for a six-year-old: Tantrum Firewall on, Guest Mode set to Diplomat, billed per guest">
+</div>
+</section>
+
+<section class="scene alt" id="enterprise" data-label="WTHN Enterprise">
+<div class="wrap">
+<h2 data-a>WTHN Enterprise</h2>
+<div class="room" id="room" data-a style="--d:.15s" aria-label="Six employees nodding in perfect sync"></div>
+<div class="feats" data-a style="--d:.3s"><span class="feat on">Meeting Mode</span><span class="feat">Mandatory Enthusiasm</span><span class="feat">On-Call Adrenaline</span></div>
+</div>
+</section>
+
+<section class="scene" id="pricing" data-label="Pricing">
+<div class="wrap split">
+<div>
+<h2 data-a>Simple pricing.</h2>
+<div class="tiers" data-a style="--d:.15s">
+<div class="tier"><b>Core</b><span class="p">$9.99/mo</span><span class="c">Sleep sold separately</span></div>
+<div class="tier"><b>Plus</b><span class="p">$29/mo</span><span class="c">Happiness metered after 40 hours</span></div>
+<div class="tier"><b>Family</b><span class="p">$49/mo</span><span class="c">Per child. Guests billed separately.</span></div>
+<div class="tier"><b>Enterprise</b><span class="p">Contact sales</span><span class="c">Per seat, per emotion</span></div>
+</div>
+</div>
+<img class="shot" data-a style="--d:.25s" src="img/wthn-paywall.png" alt="Paywall: Sleep is a WTHN Plus feature. Unlock tonight’s sleep for $4.99, or stay awake for free">
+</div>
+</section>
+
+<section class="scene alt" id="traction" data-label="Traction">
+<div class="wrap">
+<h2 data-a>Early traction.</h2>
+<div class="nums">
+<div class="num" data-a style="--d:.1s"><b>1</b><span>User (me)</span></div>
+<div class="num" data-a style="--d:.25s"><b>$0</b><span>Raised. Self-funded.</span></div>
+<div class="num" data-a style="--d:.4s"><b>100</b><span>NPS (n = 1)</span></div>
+</div>
+</div>
+</section>
+
+<section class="scene night" id="ask" data-label="The ask">
+<div class="wrap ask">
+<h1 data-a>$2M</h1>
+<p class="lead" data-a style="--d:.2s">Our first round. The pre-consciousness round.</p>
+</div>
+</section>
+
+<section class="scene" id="reveal" data-label="My dashboard">
+<div class="wrap split wide">
+<h2 data-a>My dashboard.</h2>
+<div class="pair" data-a style="--d:.15s">
+<img class="prof" src="img/wthn-profile.png" alt="Sahil’s profile: Dependent on the Family plan, account admin is Mom, Pitch Confidence locked at 100%">
+<img class="lockp" src="img/wthn-lock.png" alt="Lock screen: Mom says finish on time, and she raised Humility by 20%">
+</div>
+</div>
+</section>
+
+<section class="scene" id="close" data-label="Thank you">
+<div class="wrap hero">
+<div>
+<h1 data-a>WTHN</h1>
+<p class="lead" data-a style="--d:.15s">Everything you need is within.</p>
+<p class="fine" data-a style="--d:.3s">Applause Mode courtesy of Mom.</p>
+</div>
+<div class="capbox"><div class="float"><div class="capsule"><div class="glass"></div></div></div></div>
+</div>
+</section>
+
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+<div class="bar">
+<button id="fs" type="button">Present</button>
+<button id="nb" type="button" aria-expanded="false">Notes (N)</button>
+</div>
+<div class="notes" id="notes" role="region" aria-label="Speaker notes"><small id="nt"></small><p id="nx"></p></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scenes = [...document.querySelectorAll('.scene')];
+const notes = [
+"Walk out slowly. Smile once. Wait three seconds. “Hi. I’m Sahil, Founder and Chief Calm Officer of WTHN. It’s pronounced ‘Within.’ We removed the vowels. (beat) For your convenience.”",
+"“How many of you felt tired today? (pause) Stressed? (pause) Anyone on call this week? (pause) Anyone have a toddler? (beat) I’m so sorry. Here’s the problem. The human body is legacy infrastructure. It shipped two hundred thousand years ago, with no documentation, and nobody has pushed a patch since. You get sick. You can’t sleep. You can’t… go. (beat) And your children, frankly, have no API.”",
+"“Today you have options. Therapy. Vegetables. Sleep. Talking to your children. They all have one thing in common: they’re slow, and they require effort. In 2026, we think that’s unacceptable.”",
+"“So we built WTHN. One capsule. Four million nanobots. We call them Residents. You swallow it once, and you are never alone again.” Smile. Hold it a little too long.",
+"“You control everything from WTHN Home. Sick? Residents remove the sickness. Constipated? Gut Sync puts your bowels on a schedule you set. Can’t sleep? Tap Sleep Mode. Residents travel to your brain, release melatonin, and you’re out in ninety seconds. At the gym? Gym Mode: adrenaline on demand.” (Mood is locked by admin. Don’t mention it. It pays off later.)",
+"“And yes, for the engineers in the room: Residents are agentic. It’s a multi-agent system, inside your bloodstream. Your liver has its own orchestrator. You just say, ‘Hey WTHN, make me not hate this sprint.’ (beat) And you won’t.”",
+"“But the feature our customers love most is WTHN Family. Give the capsule to your child, add the Parental Controls subscription, and your child is fully manageable from your phone. Crying in a restaurant? Tantrum Firewall. We don’t call it crying anymore. We call it an unhandled exception. Grandma’s visiting? Guest Mode.” (The slider glides to Diplomat by itself.) “He’ll bring her tea and ask how her knee surgery went. (pause) He didn’t know she had knee surgery. (beat) The Residents told him.”",
+"“For employers, there’s WTHN Enterprise. Meeting Mode: automatic nodding, plus ‘great point’ every forty seconds. Mandatory Enthusiasm for all-hands. And On-Call Adrenaline. You get paged at 3 AM, and you wake up… (beat) grateful.”",
+"“Pricing is simple. WTHN Core is just $9.99 a month. Sleep is extra. Happiness is metered after forty hours. Enterprise is billed per seat, per emotion. If you miss a payment, Residents go into graceful degradation, starting with Gut Sync. (beat) You’ll know.”",
+"“Now, traction. We’re early. One active user: me. Zero complaints. The complaint feeling is off by default. NPS of 100. (beat) Sample size of one. And we’ve raised zero dollars. We’re fully self-funded. (beat) Mom’s savings.”",
+"“Which is why I’m here. We’re raising our first round: two million dollars. The pre-consciousness round. It takes us from one Resident to one million. Then WTHN for Pets, WTHN for Teams and, pending regulatory approval, WTHN for Voters. (pause) That one’s a joke. (beat) My lawyer asked me to say that’s a joke. (beat) My lawyer is also Mom.”",
+"“People always ask me, ‘Sahil, do you actually use WTHN?’ Of course. I was our first Resident. Let me show you my dashboard.” Turn and look. Let them read “Admin: Mom.” Freeze. Small voice: “Mom, I’m a grown—” Smile snaps back: “I’m very happy with my settings.” Phone buzzes. PRESS NEXT: the lock screen slides in. Read it flatly: “She says I have to finish on time.”",
+"“WTHN. Everything you need is within. Thank you.” Stay perfectly still and keep smiling until the clapping stops."
+];
+
+/* nav dots */
+const dots = document.getElementById('dots');
+dots.innerHTML = scenes.map((s,i)=>`<button type="button" aria-label="Go to ${s.dataset.label.replace(/"/g,'')}" data-i="${i}"></button>`).join('');
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+let cur = 0, step = 0;
+const revealIx = scenes.findIndex(s=>s.id==='reveal');
+const nt = document.getElementById('nt'), nx = document.getElementById('nx');
+function setCur(i){
+  cur = i;
+  [...dots.children].forEach((d,j)=>d.setAttribute('aria-current', j===i ? 'true' : 'false'));
+  nt.textContent = `${i+1} / ${scenes.length} · ${scenes[i].dataset.label}`;
+  nx.textContent = notes[i] || '';
+}
+function go(i){ i = Math.max(0,Math.min(scenes.length-1,i)); scenes[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+function next(){ if(cur===revealIx && step===0){ step=1; scenes[revealIx].classList.add('stepped'); return; } go(cur+1); }
+function prev(){ if(cur===revealIx && step===1){ step=0; scenes[revealIx].classList.remove('stepped'); return; } go(cur-1); }
+
+const io = new IntersectionObserver(es=>{
+  for(const e of es){
+    const s = e.target;
+    if(e.isIntersecting){ s.classList.add('in'); setCur(scenes.indexOf(s)); onEnter(s.id); }
+    else { s.classList.remove('in'); if(s.id==='reveal'){ step=0; s.classList.remove('stepped'); } }
+  }
+},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+scenes.forEach(s=>io.observe(s));
+setCur(0);
+
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')) { if(!['PageDown','PageUp'].includes(e.key)) return; }
+  if(['ArrowDown','ArrowRight','PageDown',' ','Enter'].includes(e.key)){ if(e.target.closest('button') && (e.key===' '||e.key==='Enter')) return; e.preventDefault(); next(); }
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+  else if(e.key==='n'||e.key==='N'){ toggleNotes(); }
+  else if(e.key==='f'||e.key==='F'){ fullscreen(); }
+});
+const notesEl = document.getElementById('notes'), nb = document.getElementById('nb');
+function toggleNotes(){ const o = notesEl.classList.toggle('open'); nb.setAttribute('aria-expanded', o ? 'true':'false'); }
+nb.addEventListener('click',toggleNotes);
+function fullscreen(){ try{ const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(err){} }
+document.getElementById('fs').addEventListener('click',fullscreen);
+
+/* scene entry effects */
+const countEl = document.getElementById('count');
+let guestTimer = null;
+function onEnter(id){
+  if(id==='capsule' && !reduce){
+    const t0 = performance.now();
+    const tick = t=>{ const k = Math.min(1,(t-t0)/1800), v = Math.round(4000000*(1-(1-k)**3)); countEl.textContent = v.toLocaleString('en-US'); if(k<1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  if(id==='family'){
+    clearInterval(guestTimer); setGuest(0);
+    if(!reduce){ let v=0; guestTimer = setInterval(()=>{ v++; setGuest(v); if(v>=4) clearInterval(guestTimer); },1100); } else setGuest(4);
+  }
+}
+
+/* live phone */
+const fills = el => el.style.setProperty('--p', ((el.value-el.min)/(el.max-el.min)*100)+'%');
+const words = {
+  sleep: v => v<30 ? 'Wide awake' : v<70 ? 'Drowsy' : 'Asleep in 90 sec',
+  gut: v => v<30 ? 'Whenever' : v<70 ? 'Next: 8:15 AM' : 'On the minute',
+  energy: v => v<30 ? 'Couch' : v<70 ? 'Normal' : 'Gym Mode'
+};
+for(const k of ['sleep','gut','energy','mood']){
+  const el = document.getElementById('s-'+k), out = document.getElementById('v-'+k);
+  const upd = ()=>{ fills(el); if(out) out.textContent = words[k](+el.value); };
+  el.addEventListener('input',upd); upd();
+}
+document.getElementById('chips').addEventListener('click',e=>{ const b = e.target.closest('.chip'); if(b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true' ? 'false':'true'); });
+
+/* guest mode */
+const lines = [
+  'He says: “NO! I want the iPad!”',
+  'He says: “Do I have to?”',
+  'He says: “Hi, Aaji.”',
+  'He says: “Hello, Aaji. How was your flight?”',
+  'He says: “Namaste, Aaji. Tea? How is your knee after the surgery?”'
+];
+const gs = document.getElementById('s-guest'), says = document.getElementById('says');
+function setGuest(v){ gs.value = v; fills(gs); says.textContent = lines[v]; }
+gs.addEventListener('input',()=>{ clearInterval(guestTimer); setGuest(+gs.value); });
+setGuest(reduce ? 4 : 0);
+
+/* agent graph */
+const graph = document.getElementById('graph');
+const nodes = [['Brain',50,12],['Heart',88,36],['Adrenals',80,82],['Gut',20,82],['Mood',12,36]];
+graph.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n=>`<line x1="50" y1="52" x2="${n[1]}" y2="${n[2]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>` +
+  nodes.map(n=>`<div class="node" style="left:${n[1]}%;top:${n[2]}%">${n[0]}</div>`).join('') +
+  `<div class="node core" style="left:50%;top:52%">Orchestrator · liver</div>`;
+
+/* enterprise room */
+document.getElementById('room').innerHTML = Array.from({length:6},()=>`<div class="person"><span class="q">Great point.</span><div class="h"></div><div class="b"></div></div>`).join('');
+
+/* particles */
+function stadium(rnd){ for(;;){ const x = rnd()*2-1, y = rnd()*2-1; const ax = Math.max(0,Math.abs(x*1.75)-.75); if(ax*ax + y*y <= 1) return [x*1.75, y]; } }
+let seed = 7; const rnd = ()=> (seed = seed*16807 % 2147483647) / 2147483647;
+
+const sw = document.getElementById('swarm'), sx = sw.getContext('2d');
+const P = Array.from({length:900},()=>{ const t = stadium(rnd); return {tx:t[0], ty:t[1], x:rnd()*2-1, y:rnd()*2-1, ph:rnd()*6.28, r:.7+rnd()*1.8}; });
+let swOn = false, k = 0;
+function drawSwarm(time){
+  const W = sw.clientWidth, H = sw.clientHeight, d = devicePixelRatio || 1;
+  if(sw.width !== Math.round(W*d)){ sw.width = Math.round(W*d); sw.height = Math.round(H*d); }
+  sx.setTransform(d,0,0,d,0,0); sx.clearRect(0,0,W,H);
+  const narrow = W < 820, cx = narrow ? W/2 : W*.66, cy = narrow ? H*.3 : H*.48, sc = Math.min(W,H) * (narrow ? .2 : .23);
+  const a = -18*Math.PI/180, ca = Math.cos(a), sa = Math.sin(a);
+  k += ((scenes[3].classList.contains('in') ? 1 : 0) - k) * .045;
+  for(const p of P){
+    const jx = Math.sin(time/900 + p.ph)*.05, jy = Math.cos(time/1100 + p.ph)*.05;
+    const ux = p.x + (p.tx - p.x)*k + jx, uy = p.y + (p.ty - p.y)*k + jy;
+    const X = cx + (ux*ca - uy*sa)*sc*(k*.9+ (1-k)*3.2), Y = cy + (ux*sa + uy*ca)*sc*(k*.9 + (1-k)*2.4);
+    sx.beginPath(); sx.arc(X,Y,p.r,0,6.283); sx.fillStyle = `rgba(92,225,230,${.35+.5*Math.abs(Math.sin(time/1400+p.ph))})`; sx.fill();
+  }
+  if(swOn) requestAnimationFrame(drawSwarm);
+}
+const capc = document.getElementById('capc'), cc = capc.getContext('2d');
+const Q = Array.from({length:70},()=>({x:rnd(), y:rnd(), ph:rnd()*6.28, r:.8+rnd()*1.6}));
+let capOn = false;
+function drawCap(time){
+  const W = capc.clientWidth, H = capc.clientHeight, d = devicePixelRatio || 1;
+  if(capc.width !== Math.round(W*d)){ capc.width = Math.round(W*d); capc.height = Math.round(H*d); }
+  cc.setTransform(d,0,0,d,0,0); cc.clearRect(0,0,W,H);
+  for(const q of Q){
+    const X = (q.x + Math.sin(time/2200 + q.ph)*.06) * W, Y = (q.y + Math.cos(time/1800 + q.ph)*.1) * H;
+    cc.beginPath(); cc.arc(X,Y,q.r,0,6.283); cc.fillStyle = 'rgba(10,115,120,.55)'; cc.fill();
+  }
+  if(capOn) requestAnimationFrame(drawCap);
+}
+const vis = new IntersectionObserver(es=>{
+  for(const e of es){
+    if(e.target.id==='capsule'){ const was = swOn; swOn = e.isIntersecting && !reduce; if(swOn && !was) requestAnimationFrame(drawSwarm); if(reduce){ k = 1; drawSwarm(0); } }
+    if(e.target.id==='hero'){ const was = capOn; capOn = e.isIntersecting && !reduce; if(capOn && !was) requestAnimationFrame(drawCap); if(reduce) drawCap(0); }
+  }
+},{threshold:0});
+vis.observe(scenes[3]); vis.observe(scenes[0]);
+}
+</script>
+</body>
+</html>
