@@ -190,6 +190,14 @@ a{color:inherit}
   <p class="by">Built with Linq and Luxor</p>
 </section>
 
+<section class="scene dark" id="event" data-label="Today's film">
+  <div class="reel"><video id="today" src="event.mp4" poster="img/event.jpg" muted playsinline preload="metadata" aria-label="The Shipmas film, made by Postie from 17 clips people texted in"></video></div>
+  <h2>This is today.</h2>
+  <p class="made">17 clips. Texted in by the people in this room.</p>
+  <button class="sound" id="loud" type="button">Play with sound</button>
+  <div class="qr corner"><img src="img/qr.svg" alt="QR code that texts Postie at +1 949-695-7969"></div>
+</section>
+
 <nav class="nav" id="nav" aria-label="Scenes"></nav>
 
 <script>
@@ -265,7 +273,7 @@ const stories = {
 function join(s, v) { s.classList.add("joined"); v.currentTime = 0; v.play().catch(() => {}); }
 $("word").innerHTML = ["hackathon.", "wedding.", "birthday.", "conference.", "offsite.", "meetup."].map((w) => `<span aria-hidden="true">${w}</span>`).join("");
 
-const players = [[$("film"), $("sound")]];
+const players = [[$("film"), $("sound")], [$("today"), $("loud")]];
 for (const [v, b] of players) b.onclick = () => {
   v.muted = !v.muted;
   if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
