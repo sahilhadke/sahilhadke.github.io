@@ -195,14 +195,6 @@ a{color:inherit}
   <div data-a style="--d:.15s"><div class="phone" aria-hidden="true"><div class="screen"><div class="name">Postie</div><div class="thread" id="chat"></div></div></div></div>
 </section>
 
-<section class="scene dark" id="one" data-label="One film">
-  <div id="tiles" aria-hidden="true"></div>
-  <div class="reel"><video id="film" src="film.mp4" poster="img/poster.jpg" muted loop playsinline preload="auto" aria-label="A short film Postie made from five phone clips"></video></div>
-  <h2 class="before">Everyone filmed it. Nobody will see it.</h2>
-  <button class="sound" id="sound" type="button">Play with sound</button>
-  <p class="made">Made by Postie from 5 clips</p>
-</section>
-
 <section class="scene light" id="you" data-label="You direct">
   <div class="lines"><h2>They send clips.</h2><h2>You say go.</h2><h2>Everyone gets the film.</h2></div>
   <div class="mid" id="mid"><div class="phone" aria-hidden="true"><div class="screen"><div class="name">Postie</div><div class="thread" id="host"></div></div></div></div>
@@ -245,14 +237,6 @@ a{color:inherit}
   <p class="by">Built with Linq and Luxor</p>
 </section>
 
-<section class="scene dark" id="event" data-label="Today's film">
-  <div class="reel"><video id="today" src="event.mp4" poster="img/event.jpg" muted playsinline preload="metadata" aria-label="The Shipmas film, made by Postie from 17 clips people texted in"></video></div>
-  <h2>This is today.</h2>
-  <p class="made">17 clips. Texted in by the people in this room.</p>
-  <button class="sound" id="loud" type="button">Play with sound</button>
-  <div class="qr corner"><img src="img/qr.svg" alt="QR code that texts Postie at +1 949-695-7969"></div>
-</section>
-
 <nav class="nav" id="nav" aria-label="Scenes"></nav>
 
 <script>
@@ -260,12 +244,6 @@ document.documentElement.classList.add("js");
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scenes = [...document.querySelectorAll(".scene")];
-
-/* Scattered clips: an uneven ring, so the headline stays readable. */
-const spots = [[-40,-34],[-16,-40],[10,-37],[37,-35],[-44,-4],[44,0],[-38,30],[-13,38],[14,36],[40,32],[-27,-15],[28,-16],[-26,15],[27,15],[0,20]];
-$("tiles").innerHTML = spots.map(([x, y], i) => `<div class="tile" style="--x:${x}vw;--y:${y}svh;--r:${(i * 37) % 23 - 11}deg;--s:${i > 9 ? .62 : .95};--w:${(i * 7 % 15) * .022}s;--t:${3 + i % 4}s"><img src="img/c${i + 1}.jpg" alt=""></div>`).join("");
-$("mid").insertAdjacentHTML("afterbegin", [[-330,-240],[-300,110],[-340,280],[-120,-400],[130,-390],[300,-210],[320,60],[270,290]].map(([x, y], i) =>
-  `<img class="copy" src="img/poster.jpg" alt="" style="--x:${x}px;--y:${y}px;--r:${i * 13 % 20 - 10}deg;--w:${i * .05}s">`).join(""));
 
 /* Each scene's story restarts when you arrive and stops when you leave. */
 let run = 0;
@@ -289,16 +267,11 @@ const stories = {
       await wait(400, id); await reply(box, "ok you're in the movie 🎬 what's your project, in one line?", id, 1000);
       await wait(1300, id); bubble(box, "me", "a robot that waters my plants");
       await wait(400, id); await reply(box, "ok that's actually good", id);
-      await wait(900, id); bubble(box, "me", '<img src="img/c14.jpg" alt=""><img src="img/c13.jpg" alt="">').classList.add("pic");
+      await wait(900, id); bubble(box, "me", "?? 2 clips");
       await wait(400, id); await reply(box, "got 2 clips ✅ go eat the free snacks", id);
       await wait(4200, id);
     } while (!calm);
   },
-  async one(id) {
-    const s = $("one"), v = $("film");
-    await wait(2600, id); join(s, v);
-  },
-  async event(id) { await wait(1700, id); $("event").classList.add("roll"); join($("event"), $("today")); },
   async you(id) {
     const box = $("host"), mid = $("mid"), lines = [...document.querySelectorAll(".lines h2")];
     const line = (n) => lines.forEach((h, i) => { h.classList.toggle("on", i === n); h.classList.toggle("off", i < n); });
@@ -310,36 +283,11 @@ const stories = {
       await wait(1300, id); line(1); await wait(500, id); bubble(box, "me", "go make a short film out of it");
       await wait(600, id); const cut = bubble(box, "postie", 'on it<div class="cut"></div>');
       await wait(2000, id); cut.remove();
-      const film = bubble(box, "postie", '<img src="img/poster.jpg" alt=""><i></i>'); film.classList.add("film");
+      const film = bubble(box, "postie", "?? Your film is ready");
       await wait(1300, id); film.insertAdjacentHTML("beforeend", '<span class="heart">❤️</span>');
       await wait(650, id); line(2); mid.classList.add("send");
       await wait(5200, id);
     } while (!calm);
-  },
-  async how(id) {
-    const rig = $("rig"), stops = [...rig.querySelectorAll(".stop")];
-    rig.querySelectorAll(".parcel").forEach((p) => p.remove());
-    const ride = async (src, from, to) => {
-      const spot = (k) => { const b = stops[k].querySelector(".box"); return [stops[k].offsetLeft + b.offsetLeft + b.offsetWidth / 2, stops[k].offsetTop + b.offsetTop + b.offsetHeight / 2]; };
-      const img = Object.assign(new Image(), { src, alt: "", className: "parcel" }); rig.append(img);
-      const way = from < to ? 1 : -1;
-      try {
-        for (let k = from; k !== to; k += way) {
-          const [a, b] = [spot(k), spot(k + way)];
-          img.style.top = 0;
-          img.animate([{ transform: `translate(${a[0]}px,${a[1]}px) scale(.5)`, opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .75 }, { transform: `translate(${b[0]}px,${b[1]}px) scale(.5)`, opacity: 0 }], { duration: 620, easing: "cubic-bezier(.5,0,.3,1)" });
-          await wait(560, id); stops.forEach((s, i) => s.classList.toggle("lit", i === k + way));
-        }
-      } finally { img.remove(); }
-    };
-    if (calm) return;
-    await wait(900, id);
-    for (let n = 0; ; n++) {
-      await ride(`img/c${[14, 2, 13, 4][n % 4]}.jpg`, 0, 3);
-      await wait(1100, id);
-      await ride("img/poster.jpg", 3, 0);
-      await wait(900, id);
-    }
   },
   async arch(id) {
     const steps = [...$("line").children];
@@ -360,15 +308,7 @@ const stories = {
     }
   },
 };
-function join(s, v) { s.classList.add("joined"); v.currentTime = 0; v.play().catch(() => {}); }
 $("word").innerHTML = ["hackathon.", "wedding.", "birthday.", "conference.", "offsite.", "meetup."].map((w) => `<span aria-hidden="true">${w}</span>`).join("");
-
-const players = [[$("film"), $("sound")], [$("today"), $("loud")]];
-for (const [v, b] of players) b.onclick = () => {
-  v.muted = !v.muted;
-  if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
-  b.textContent = v.muted ? "Play with sound" : "Mute";
-};
 
 /* Moving around */
 let at = -1;
@@ -377,7 +317,6 @@ $("nav").innerHTML = scenes.map((s) => `<button type="button" aria-label="${s.da
 const go = (i) => scenes[Math.max(0, Math.min(scenes.length - 1, i))].scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 function enter(i) {
   if (i === at) return;
-  for (const [v, b] of players) { v.pause(); v.muted = true; b.textContent = "Play with sound"; v.closest(".scene").classList.remove("joined", "roll"); }
   at = i; run++;
   $("nav").classList.toggle("on-dark", scenes[i].classList.contains("dark"));
   scenes.forEach((s, k) => s.classList.toggle("in", k === i));
@@ -391,8 +330,7 @@ addEventListener("keydown", (e) => {
   if (e.target.closest("button,a") && (e.key === " " || e.key === "Enter")) return;
   if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) {
     e.preventDefault();
-    const s = scenes[at], v = s.querySelector("video");
-    if (v && !s.classList.contains("joined")) { run++; join(s, v); } else go(at + 1);
+    go(at + 1);
   } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(at - 1); }
   else if (e.key === "f") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
 });
