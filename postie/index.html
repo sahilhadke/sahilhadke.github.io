@@ -103,6 +103,32 @@ a{color:inherit}
 .cut::after{content:"";display:block;height:100%;background:var(--ink);border-radius:3px;animation:load 1.8s cubic-bezier(.5,0,.3,1) both}
 @keyframes load{from{width:0}to{width:100%}}
 
+/* how it works: clips travel along the wire and come back as a film */
+#how{align-content:center;gap:7svh}
+#how h2{font-size:clamp(46px,6.4vw,116px)}
+.rig{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:7vw;width:100%;padding-right:2vw}
+.rig::before{content:"";position:absolute;left:8%;right:10%;top:calc(min(13vw,22svh)/2);height:4px;background:linear-gradient(90deg,var(--ink) 60%,transparent 0) 0/18px 4px;animation:wire .7s linear infinite}
+@keyframes wire{to{background-position-x:18px}}
+.stop{position:relative;display:grid;justify-items:center;text-align:center;gap:6px}
+.stop .box{width:min(13vw,22svh);aspect-ratio:1;border-radius:26%;display:grid;place-items:center;background:var(--ink);color:#fff;margin-bottom:14px;transition:scale .4s var(--ease),background .3s,color .3s;z-index:1}
+.stop.lit .box{scale:1.12;background:var(--sun);color:var(--ink)}
+.stop svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stop b{font-size:clamp(24px,2.5vw,44px);letter-spacing:-.04em;line-height:1}
+.stop p{font-size:clamp(16px,1.35vw,22px);line-height:1.3;max-width:20ch}
+.parcel{position:absolute;z-index:2;top:calc(min(13vw,22svh)/2);left:0;width:clamp(56px,6vw,104px);border-radius:10px;translate:-50% -50%;opacity:0;box-shadow:0 10px 26px #14141455}
+
+/* architecture: one line from the first text to the finished film */
+#arch{align-content:center;gap:7svh}
+#arch h2{font-size:clamp(46px,6.4vw,116px)}
+.line{list-style:none;margin:0;padding:0 2vw 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:2.6vw;width:100%}
+.line li{position:relative;border:3px solid var(--ink);border-radius:20px;padding:clamp(14px,1.4vw,26px);min-height:34svh;display:flex;flex-direction:column;gap:12px;transition:translate .45s var(--ease),box-shadow .45s var(--ease)}
+.line li.lit{translate:0 -12px;box-shadow:0 12px 0 var(--ink)}
+.line b{font-size:clamp(19px,1.9vw,38px);letter-spacing:-.04em;line-height:1}
+.line p{font-size:clamp(16px,1.3vw,23px);line-height:1.3}
+.line .tech{margin-top:auto;font-size:clamp(14px,1.05vw,19px)}
+.line .host{background:var(--ink);color:#fff}.line .host b{color:var(--sun)}
+.line li+li::before{content:"";position:absolute;right:calc(100% + 3px);top:50%;width:2.6vw;height:16px;translate:0 -50%;background:var(--ink);clip-path:polygon(0 38%,calc(100% - 13px) 38%,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,calc(100% - 13px) 62%,0 62%)}
+
 /* 4 any event */
 #any{align-content:center;gap:1vh}
 #any p:first-child{font-size:clamp(28px,4.4vw,76px);letter-spacing:-.04em}
@@ -135,11 +161,18 @@ a{color:inherit}
   .hero .lead{margin-top:1.5svh}
   .scan{margin-top:2.5svh}
   #you{align-content:start;padding-top:8svh}.mid{justify-self:center}
+  .rig{grid-template-columns:1fr;gap:2.4svh;padding:0}.rig::before{display:none}
+  .stop{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:18px;gap:0 18px}.stop .box{width:11svh;grid-row:1/3;margin:0}.stop b{align-self:end;margin-bottom:5px}
+  #arch{gap:3svh}.line{grid-template-columns:1fr;gap:2.6svh;padding:0}
+  .line li{min-height:0;padding:1.1svh 16px;border-radius:16px;gap:3px}.line b{font-size:22px}.line p{font-size:16px;line-height:1.25}.line .tech{font-size:14px;margin:0}
+  .line li.lit{translate:none;box-shadow:none}
+  .line li+li::before{right:auto;left:28px;top:auto;bottom:calc(100% + 3px);width:14px;height:2.6svh;translate:none;clip-path:polygon(38% 0,62% 0,62% calc(100% - 9px),100% calc(100% - 9px),50% 100%,0 calc(100% - 9px),38% calc(100% - 9px))}
   .copy:nth-child(-n+5){display:none}
   #event .corner{right:50%;translate:50% 0;bottom:92px}#event .corner img{width:96px}
   #you .phone{width:min(300px,72vw,34svh)}
   #hi .qr{justify-self:center;padding:22px}#hi .qr img{width:min(52vw,34svh)}
 }
+@media(max-width:820px) and (max-height:740px){.line .tech{display:none}#arch{gap:2svh}}
 @media(hover:none){.btn{display:inline-block}.hero .qr,.hero .qr+p{display:none}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -173,6 +206,28 @@ a{color:inherit}
 <section class="scene light" id="you" data-label="You direct">
   <div class="lines"><h2>They send clips.</h2><h2>You say go.</h2><h2>Everyone gets the film.</h2></div>
   <div class="mid" id="mid"><div class="phone" aria-hidden="true"><div class="screen"><div class="name">Postie</div><div class="thread" id="host"></div></div></div></div>
+</section>
+
+<section class="scene light" id="how" data-label="How it works">
+  <h2 data-a>Texts in. Film out.</h2>
+  <div class="rig" id="rig" data-a style="--d:.15s">
+    <div class="stop"><div class="box"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><b>Guests</b><p>Text clips from Messages</p></div>
+    <div class="stop"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></div><b>Linq</b><p>Carries every text, both ways</p></div>
+    <div class="stop"><div class="box"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></div><b>Postie</b><p>Chats, collects, waits for your go</p></div>
+    <div class="stop"><div class="box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><b>Luxor</b><p>Can make each film in a fresh VM, then it's gone</p></div>
+  </div>
+</section>
+
+<section class="scene sun" id="arch" data-label="Architecture">
+  <h2 data-a>Architecture</h2>
+  <ol class="line" id="line" data-a style="--d:.15s">
+    <li><b>Guest</b><p>Texts clips to one number</p><p class="tech">iMessage</p></li>
+    <li class="host"><b>Linq</b><p>Delivers each text to our server</p><p class="tech">Signed webhook</p></li>
+    <li><b>Postie</b><p>Saves clips, replies, waits for the host's go</p><p class="tech">Node, SQLite</p></li>
+    <li class="host"><b>Luxor</b><p>Cuts the film in a fresh VM with no internet</p><p class="tech">Whisper, ffmpeg, 8 CPUs</p></li>
+    <li class="host"><b>Linq</b><p>Texts the film to the host, who hearts it</p><p class="tech">Messages API, reactions</p></li>
+    <li><b>Everyone</b><p>Gets the film and all the clips</p><p class="tech">iMessage</p></li>
+  </ol>
 </section>
 
 <section class="scene dark" id="any" data-label="Any event">
@@ -260,6 +315,41 @@ const stories = {
       await wait(650, id); line(2); mid.classList.add("send");
       await wait(5200, id);
     } while (!calm);
+  },
+  async how(id) {
+    const rig = $("rig"), stops = [...rig.querySelectorAll(".stop")];
+    rig.querySelectorAll(".parcel").forEach((p) => p.remove());
+    const ride = async (src, from, to) => {
+      const spot = (k) => { const b = stops[k].querySelector(".box"); return [stops[k].offsetLeft + b.offsetLeft + b.offsetWidth / 2, stops[k].offsetTop + b.offsetTop + b.offsetHeight / 2]; };
+      const img = Object.assign(new Image(), { src, alt: "", className: "parcel" }); rig.append(img);
+      const way = from < to ? 1 : -1;
+      try {
+        for (let k = from; k !== to; k += way) {
+          const [a, b] = [spot(k), spot(k + way)];
+          img.style.top = 0;
+          img.animate([{ transform: `translate(${a[0]}px,${a[1]}px) scale(.5)`, opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .75 }, { transform: `translate(${b[0]}px,${b[1]}px) scale(.5)`, opacity: 0 }], { duration: 620, easing: "cubic-bezier(.5,0,.3,1)" });
+          await wait(560, id); stops.forEach((s, i) => s.classList.toggle("lit", i === k + way));
+        }
+      } finally { img.remove(); }
+    };
+    if (calm) return;
+    await wait(900, id);
+    for (let n = 0; ; n++) {
+      await ride(`img/c${[14, 2, 13, 4][n % 4]}.jpg`, 0, 3);
+      await wait(1100, id);
+      await ride("img/poster.jpg", 3, 0);
+      await wait(900, id);
+    }
+  },
+  async arch(id) {
+    const steps = [...$("line").children];
+    steps.forEach((s) => s.classList.remove("lit"));
+    if (calm) return;
+    await wait(900, id);
+    for (let i = 0; ; i++) {
+      steps.forEach((s, k) => s.classList.toggle("lit", k === i % steps.length));
+      await wait(i % steps.length === steps.length - 1 ? 2000 : 1000, id);
+    }
   },
   async any(id) {
     const words = [...$("word").children];
