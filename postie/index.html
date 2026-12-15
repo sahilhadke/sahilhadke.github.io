@@ -88,6 +88,23 @@ a{color:inherit}
 #event.joined h2{opacity:0;transform:scale(1.3)}
 .joined.roll .reel{transition-delay:0s}
 
+/* real events */
+#shipmas{padding:0;place-items:center}
+#shipmas h2{z-index:3;text-align:center;padding:0 5vw;max-width:15ch;font-size:clamp(50px,7.6vw,136px);transition:opacity .5s,transform 1s var(--ease)}
+#shipmas.joined h2{opacity:0;transform:scale(1.2)}
+#shipmas h2,#shipmas .reel{grid-area:1/1}
+#shipmas.joined .reel,#shipmas.joined .made,#shipmas.joined .sound{transition-delay:0s}
+#shipmas .made{padding:0 22px}
+#coffee{grid-template-columns:1fr auto;gap:5vw}
+#coffee h2{font-size:clamp(50px,7.6vw,136px);line-height:1}
+#coffee .lead{max-width:30ch;margin-top:3vh}
+#coffee .phone{aspect-ratio:9/16;width:min(400px,78vw,43svh);margin-right:3vw}
+#coffee .screen{background:#1c2521}
+#coffee video{width:100%;height:100%;object-fit:cover}
+#coffee .sound{top:20px;bottom:auto;font-size:15px;padding:10px 18px;white-space:nowrap;background:#141414b0;opacity:1;pointer-events:auto}
+.links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:3.5vh;font-size:clamp(17px,1.4vw,22px);font-weight:700}
+.links a,.made a{text-underline-offset:5px;text-decoration-thickness:2px}
+
 /* 3 the director */
 #you{grid-template-columns:1.25fr .75fr;gap:3vw}
 .lines{display:grid;position:relative;z-index:3}
@@ -161,6 +178,9 @@ a{color:inherit}
   .hero .lead{margin-top:1.5svh}
   .scan{margin-top:2.5svh}
   #you{align-content:start;padding-top:8svh}.mid{justify-self:center}
+  #coffee{grid-template-columns:1fr;align-content:center;gap:3svh}
+  #coffee h2{font-size:clamp(40px,11.5vw,84px)}#coffee .lead{font-size:clamp(17px,4.6vw,26px);margin-top:1.5svh}
+  .links{margin-top:1.5svh}#coffee .phone{width:min(300px,66vw,28svh);margin:0 auto;border-radius:38px;padding:8px}#coffee .screen{border-radius:30px}#coffee .sound{top:14px;font-size:14px;padding:9px 14px}
   .rig{grid-template-columns:1fr;gap:2.4svh;padding:0}.rig::before{display:none}
   .stop{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:18px;gap:0 18px}.stop .box{width:11svh;grid-row:1/3;margin:0}.stop b{align-self:end;margin-bottom:5px}
   #arch{gap:3svh}.line{grid-template-columns:1fr;gap:2.6svh;padding:0}
@@ -193,6 +213,22 @@ a{color:inherit}
     </div>
   </div>
   <div data-a style="--d:.15s"><div class="phone" aria-hidden="true"><div class="screen"><div class="name">Postie</div><div class="thread" id="chat"></div></div></div></div>
+</section>
+
+<section class="scene dark" id="shipmas" data-label="Merry Shipmas film">
+  <div class="reel"><video src="shipmas.mp4" poster="img/shipmas.jpg" muted loop playsinline preload="metadata" aria-label="The Merry Shipmas film, made from clips people texted to Postie"></video></div>
+  <h2>A hackathon, filmed by the people in it.</h2>
+  <p class="made"><a href="https://merryshipmas.com" target="_blank" rel="noopener">Merry Shipmas</a>, San Francisco. December 12, 2026</p>
+  <button class="sound" type="button">Play with sound</button>
+</section>
+
+<section class="scene sun" id="coffee" data-label="Code &amp; Coffee film">
+  <div>
+    <h2 data-a>11 people said thanks.</h2>
+    <p class="lead" data-a style="--d:.1s">At SF AI Code &amp; Coffee in Salesforce Park, they texted Postie photos and clips. This is their thank-you to John, who hosts it.</p>
+    <p class="links" data-a style="--d:.2s"><a href="https://luma.com/cn3dutao" target="_blank" rel="noopener">See the meetup</a><a href="https://luma.com/SF-AI-code-and-coffee" target="_blank" rel="noopener">Upcoming meetups</a></p>
+  </div>
+  <div data-a style="--d:.15s"><div class="phone"><div class="screen"><video src="coffee.mp4" poster="img/coffee.jpg" muted loop playsinline preload="metadata" aria-label="Photos and clips from SF AI Code &amp; Coffee, ending with a thank-you to John Komarnicki"></video><button class="sound" type="button">Play with sound</button></div></div></div>
 </section>
 
 <section class="scene light" id="you" data-label="You direct">
@@ -267,11 +303,13 @@ const stories = {
       await wait(400, id); await reply(box, "ok you're in the movie 🎬 what's your project, in one line?", id, 1000);
       await wait(1300, id); bubble(box, "me", "a robot that waters my plants");
       await wait(400, id); await reply(box, "ok that's actually good", id);
-      await wait(900, id); bubble(box, "me", "?? 2 clips");
+      await wait(900, id); bubble(box, "me", "📎 2 clips");
       await wait(400, id); await reply(box, "got 2 clips ✅ go eat the free snacks", id);
       await wait(4200, id);
     } while (!calm);
   },
+  async shipmas(id) { await wait(1900, id); play("shipmas"); },
+  async coffee(id) { await wait(500, id); play("coffee"); },
   async you(id) {
     const box = $("host"), mid = $("mid"), lines = [...document.querySelectorAll(".lines h2")];
     const line = (n) => lines.forEach((h, i) => { h.classList.toggle("on", i === n); h.classList.toggle("off", i < n); });
@@ -283,7 +321,7 @@ const stories = {
       await wait(1300, id); line(1); await wait(500, id); bubble(box, "me", "go make a short film out of it");
       await wait(600, id); const cut = bubble(box, "postie", 'on it<div class="cut"></div>');
       await wait(2000, id); cut.remove();
-      const film = bubble(box, "postie", "?? Your film is ready");
+      const film = bubble(box, "postie", "🎬 Your film is ready");
       await wait(1300, id); film.insertAdjacentHTML("beforeend", '<span class="heart">❤️</span>');
       await wait(650, id); line(2); mid.classList.add("send");
       await wait(5200, id);
@@ -310,6 +348,25 @@ const stories = {
 };
 $("word").innerHTML = ["hackathon.", "wedding.", "birthday.", "conference.", "offsite.", "meetup."].map((w) => `<span aria-hidden="true">${w}</span>`).join("");
 
+/* Films play muted when you arrive, and stop when you leave. */
+const films = [...document.querySelectorAll(".scene video")].map((v) => ({ v, s: v.closest(".scene"), b: v.closest(".scene").querySelector(".sound") }));
+function play(id) {
+  const { v, s } = films.find((f) => f.s.id === id);
+  s.classList.add("joined");
+  if (!calm) v.play().catch(() => {});
+}
+for (const { v, b } of films) {
+  if (calm) b.textContent = "Play film";
+  b.onclick = () => {
+    const on = v.muted || v.paused;
+    if (on) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } else if (calm) v.pause(); else v.muted = true;
+    b.textContent = on ? (calm ? "Pause" : "Mute") : calm ? "Play film" : "Play with sound";
+  };
+}
+function stopFilms() {
+  for (const { v, s, b } of films) { v.pause(); v.currentTime = 0; v.muted = true; b.textContent = calm ? "Play film" : "Play with sound"; s.classList.remove("joined"); }
+}
+
 /* Moving around */
 let at = -1;
 $("nav").innerHTML = scenes.map((s) => `<button type="button" aria-label="${s.dataset.label}"></button>`).join("");
@@ -317,6 +374,7 @@ $("nav").innerHTML = scenes.map((s) => `<button type="button" aria-label="${s.da
 const go = (i) => scenes[Math.max(0, Math.min(scenes.length - 1, i))].scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 function enter(i) {
   if (i === at) return;
+  stopFilms();
   at = i; run++;
   $("nav").classList.toggle("on-dark", scenes[i].classList.contains("dark"));
   scenes.forEach((s, k) => s.classList.toggle("in", k === i));
