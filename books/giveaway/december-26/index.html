@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You won a book</title>
+  <meta name="description" content="Claim your giveaway book.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="You won a book 🎁">
+  <meta property="og:description" content="Pick your prize and tell me where to send it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Book giveaway &middot; December 2026</p>
+      <h1>Congratulations,<br><em id="winner">Friend</em>.</h1>
+      <p class="lede">You won. Pick one book, tell me where you live, and I'll send it your way.</p>
+
+      <div class="ticket">
+        <div class="ticket-main">
+          <span class="ticket-label">Winner's ticket</span>
+          <span class="ticket-title">One book, on me</span>
+          <span class="ticket-sub">Issued to <b id="ticket-name">Friend</b></span>
+        </div>
+        <div class="ticket-stub">
+          <span>No.</span>
+          <b>001</b>
+        </div>
+      </div>
+    </header>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <form id="claim" novalidate>
+      <section class="step" aria-labelledby="h-book">
+        <div class="step-head">
+          <span class="num">1</span>
+          <div>
+            <h2 id="h-book">Pick your book</h2>
+            <p>Choose any one of these five.</p>
+          </div>
+        </div>
+        <div id="books" class="books" role="radiogroup" aria-labelledby="h-book"></div>
+        <p id="picked" class="picked" aria-live="polite"></p>
+        <p class="error" id="e-book"></p>
+      </section>
+
+      <section class="step" aria-labelledby="h-address">
+        <div class="step-head">
+          <span class="num">2</span>
+          <div>
+            <h2 id="h-address">Where should it go?</h2>
+            <p>Just what the courier needs.</p>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label class="field full">
+            <span>Full name</span>
+            <input name="name" autocomplete="name" maxlength="80" required>
+            <small class="error" id="e-name"></small>
+          </label>
+          <label class="field">
+            <span>Mobile number</span>
+            <span class="prefixed">
+              <i>+91</i>
+              <input name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="98765 43210" required>
+            </span>
+            <small class="error" id="e-mobile"></small>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" maxlength="120" required>
+            <small class="error" id="e-email"></small>
+          </label>
+          <label class="field full">
+            <span>Flat / house no., building, street</span>
+            <input name="address1" autocomplete="address-line1" maxlength="200" required>
+            <small class="error" id="e-address1"></small>
+          </label>
+          <label class="field">
+            <span>Area / locality</span>
+            <input name="area" autocomplete="address-line2" maxlength="120" required>
+            <small class="error" id="e-area"></small>
+          </label>
+          <label class="field">
+            <span>Landmark <em>optional</em></span>
+            <input name="landmark" maxlength="120">
+            <small class="error" id="e-landmark"></small>
+          </label>
+          <label class="field">
+            <span>City</span>
+            <input name="city" autocomplete="address-level2" maxlength="80" required>
+            <small class="error" id="e-city"></small>
+          </label>
+          <label class="field">
+            <span>State / UT</span>
+            <select name="state" autocomplete="address-level1" required>
+              <option value="">Choose&hellip;</option>
+            </select>
+            <small class="error" id="e-state"></small>
+          </label>
+          <label class="field">
+            <span>PIN code</span>
+            <input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="7" required>
+            <small class="error" id="e-pin"></small>
+          </label>
+          <label class="field">
+            <span>Country</span>
+            <input value="India" readonly tabindex="-1">
+          </label>
+          <label class="field full">
+            <span>Anything you want to tell me? <em>optional</em></span>
+            <textarea name="note" rows="3" maxlength="300"></textarea>
+            <small class="error" id="e-note"></small>
+          </label>
+        </div>
+
+        <!-- Left empty by people; bots tend to fill it. -->
+        <input class="trap" name="hp_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </section>
+
+      <section class="step" aria-labelledby="h-confirm">
+        <div class="step-head">
+          <span class="num">3</span>
+          <div>
+            <h2 id="h-confirm">Seal it</h2>
+            <p>Check the details, then claim.</p>
+          </div>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Use these details only to send me my book. They are kept in a private sheet and deleted within 30 days of delivery.</span>
+        </label>
+        <p class="error" id="e-consent"></p>
+        <button type="submit" id="submit" class="claim">Claim my book</button>
+        <p id="status" class="status" role="alert"></p>
+      </section>
+    </form>
+
+    <section id="done" class="done" tabindex="-1" hidden>
+      <div id="done-cover" class="done-cover"></div>
+      <p class="eyebrow">Claim received</p>
+      <h2>It's <em>yours</em>.</h2>
+      <p id="done-text" class="lede"></p>
+    </section>
+
+    <footer class="foot">
+      <span>Made for one reader.</span>
+      <a href="/books/">See my bookshelf &rarr;</a>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
