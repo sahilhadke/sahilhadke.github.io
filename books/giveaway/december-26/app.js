@@ -3,6 +3,8 @@
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbz4RAPCDvUwwR1hFBRNP2RnmUnMFuFmJp0w5rwVnGSrwAhbbnxp7vTp4JfE7oPhpf15/exec";
 
 const KEY = new URLSearchParams(location.hash.slice(1)).get("k"); // secret part of the link
+const PRACTICE = KEY === "test"; // #k=test: try the whole page, nothing is sent
+const FULL_TEST = /^test-/.test(KEY || ""); // test link printed by setup() in Code.gs: saved in the "Test claims" tab
 
 const STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
@@ -119,6 +121,7 @@ const ERRORS = {
 };
 
 async function send(data) {
+  if (PRACTICE) return new Promise((done) => setTimeout(done, 900));
   const res = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids a CORS preflight
@@ -134,6 +137,8 @@ function succeed(data) {
   $("done-cover").replaceChildren(coverEl(book));
   $("done-text").textContent =
     `${shortTitle(data.book)} will be on its way to ${data.city}. Happy reading, ${data.name.split(" ")[0]}.`;
+  if (PRACTICE) $("done-text").textContent += " (Practice only: nothing was sent.)";
+  if (FULL_TEST) $("done-text").textContent += " (Test: saved in the Test claims tab.)";
   form.reset();
   form.hidden = true;
   $("notice").hidden = true;
@@ -211,6 +216,12 @@ if (!KEY) {
   $("notice").textContent = "This link is missing its secret code. Open the exact link I sent you to claim.";
   $("notice").hidden = false;
   $("submit").disabled = true;
+}
+if (PRACTICE || FULL_TEST) {
+  $("notice").textContent = PRACTICE
+    ? "Practice mode. Fill in anything and claim: nothing is sent or saved."
+    : "Test mode. This claim goes to the Test claims tab and doesn't use up the real one.";
+  $("notice").hidden = false;
 }
 renderBooks();
 setTimeout(() => burst(160), 500);
