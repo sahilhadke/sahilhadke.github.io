@@ -1,6 +1,6 @@
 const EXPIRES = new Date("2027-01-02T23:59:00+05:30"); // the link stops working after this
 // Claims are saved and emailed by december-26/Code.gs. Without a key, the page only offers Copy.
-const CLAIM_KEY = "";
+const CLAIM_KEY = "df7e41012fb1403ea9d1bda18f3bc883";
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbz4RAPCDvUwwR1hFBRNP2RnmUnMFuFmJp0w5rwVnGSrwAhbbnxp7vTp4JfE7oPhpf15/exec";
 const KEY = CLAIM_KEY || new URLSearchParams(location.hash.slice(1)).get("k");
 const BOOKS = [
