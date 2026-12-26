@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A book for you</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0b0c">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">A book from me</p>
+      <h1>This one's for<br><em>Geetesh</em>.</h1>
+      <p class="lede" id="lede">Pick one book, add your address, then send it to me in an Instagram DM.</p>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <form id="gift" hidden>
+      <section class="step">
+        <div class="step-head"><span class="num">1</span><div><h2>Pick your book</h2><p>Any one of these six.</p></div></div>
+        <div id="books" class="books" role="radiogroup" aria-label="Books"></div>
+      </section>
+      <section class="step">
+        <div class="step-head"><span class="num">2</span><div><h2>Where should it go?</h2><p>This page sends and saves nothing.</p></div></div>
+        <div class="fields">
+          <label class="field full"><span>Full name</span><input name="Name" autocomplete="name" required></label>
+          <label class="field full"><span>Mobile number</span><input name="Mobile" type="tel" autocomplete="tel" pattern="[0-9+ ]{10,16}" required></label>
+          <label class="field full"><span>Address</span><textarea name="Address" rows="3" autocomplete="street-address" required></textarea></label>
+          <label class="field"><span>City</span><input name="City" autocomplete="address-level2" required></label>
+          <label class="field"><span>State</span><input name="State" autocomplete="address-level1" required></label>
+          <label class="field"><span>PIN code</span><input name="PIN" inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code" required></label>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step-head"><span class="num">3</span><div><h2>Copy and send</h2><p>Paste it into our Instagram chat.</p></div></div>
+        <button type="submit" class="claim">Copy my details</button>
+        <p id="out" role="status"></p>
+      </section>
+    </form>
+    <footer class="foot"><span id="until"></span><a href="/books/">See my bookshelf &rarr;</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
